@@ -1,6 +1,7 @@
-package com.essencials.CadastroDeDobradores.Model;
+package com.essencials.CadastroDeDobradores.Dobradores;
 
 
+import com.essencials.CadastroDeDobradores.Missoes.MissoesModel;
 import jakarta.persistence.*;
 
 @Entity
@@ -10,9 +11,15 @@ public class DobradorModel {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     private String nome;
     private String email;
     private int idade;
+
+    //um ninja tem uma unica missão
+    @ManyToOne
+    @JoinColumn(name = "missao_id")
+    private MissoesModel missao;
 
     public DobradorModel() {
     }
