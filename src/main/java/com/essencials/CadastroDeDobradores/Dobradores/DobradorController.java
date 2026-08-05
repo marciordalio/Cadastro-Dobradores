@@ -2,10 +2,18 @@ package com.essencials.CadastroDeDobradores.Dobradores;
 
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/dobrador")
 public class DobradorController {
 
+
+    private DobradorService dobradorService;
+
+    public DobradorController(DobradorService dobradorService) {
+        this.dobradorService = dobradorService;
+    }
 
     @GetMapping("/boasVindas")
     public String boasVindas(){
@@ -25,8 +33,8 @@ public class DobradorController {
 
 
     @GetMapping("/listar")
-    public String listarDobradores(){
-        return "todos dobradores";
+    public List<DobradorModel> listarDobradores(){
+        return dobradorService.listarDobradores();
     }
 
     @PutMapping("/atualizarDobradorPorId")
