@@ -1,4 +1,6 @@
 package com.essencials.CadastroDeDobradores.Dobradores;
 
-public interface DobradorRepository {
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface DobradorRepository extends JpaRepository<DobradorModel, Long> {
 }
