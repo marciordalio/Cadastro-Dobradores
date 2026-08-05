@@ -1,11 +1,9 @@
 package com.essencials.CadastroDeDobradores.Dobradores;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping
+@RequestMapping("/dobrador")
 public class DobradorController {
 
 
@@ -13,5 +11,33 @@ public class DobradorController {
     public String boasVindas(){
         return "Hello World";
     }
+
+
+    @PostMapping("/criarDobrador")
+    public String criarDobrador(){
+        return "criar dobrador";
+    }
+
+    @GetMapping("/listarDobradorPorId")
+    public String listarDobradorPorId(){
+        return "dobrador por id";
+    }
+
+
+    @GetMapping("/listar")
+    public String listarDobradores(){
+        return "todos dobradores";
+    }
+
+    @PutMapping("/atualizarDobradorPorId")
+    public String atualizarDobradorPorId(){
+        return "alterar dobrador por id";
+    }
+
+    @DeleteMapping("/deleteDobradorPorId")
+    public String deletarDobradorPorid(){
+        return "delete por id";
+    }
+
 
 }
