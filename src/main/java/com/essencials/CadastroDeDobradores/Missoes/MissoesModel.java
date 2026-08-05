@@ -1,6 +1,7 @@
 package com.essencials.CadastroDeDobradores.Missoes;
 
 import com.essencials.CadastroDeDobradores.Dobradores.DobradorModel;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
@@ -27,6 +28,7 @@ public class MissoesModel {
 
     //uma missao varios dobradores
     @OneToMany(mappedBy = "missao")
+    @JsonIgnore
     private List<DobradorModel> dobradores;
 
 }
