@@ -25,4 +25,8 @@ public class DobradorService {
          return dobrador.orElse(null);
     }
 
+    public DobradorModel criarDobrador(DobradorModel dobrador){
+        return dobradorRepository.save(dobrador);
+    }
+
 }

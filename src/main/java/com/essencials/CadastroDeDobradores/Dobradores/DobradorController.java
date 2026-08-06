@@ -22,15 +22,14 @@ public class DobradorController {
 
 
     @PostMapping("/criarDobrador")
-    public String criarDobrador(){
-        return "criar dobrador";
+    public DobradorModel criarDobrador(@RequestBody DobradorModel dobrador){
+        return dobradorService.criarDobrador(dobrador);
     }
 
     @GetMapping("/listar/{id}")
     public DobradorModel listarDobradorPorId(@PathVariable long id){
         return dobradorService.listarDobradorPorId(id);
     }
-
 
     @GetMapping("/listar")
     public List<DobradorModel> listarDobradores(){
