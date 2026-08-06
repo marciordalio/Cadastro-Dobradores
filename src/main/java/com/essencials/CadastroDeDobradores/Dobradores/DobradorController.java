@@ -26,9 +26,9 @@ public class DobradorController {
         return "criar dobrador";
     }
 
-    @GetMapping("/listarDobradorPorId")
-    public String listarDobradorPorId(){
-        return "dobrador por id";
+    @GetMapping("/listar/{id}")
+    public DobradorModel listarDobradorPorId(@PathVariable long id){
+        return dobradorService.listarDobradorPorId(id);
     }
 
 

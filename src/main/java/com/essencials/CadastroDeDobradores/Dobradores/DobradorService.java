@@ -1,10 +1,10 @@
 package com.essencials.CadastroDeDobradores.Dobradores;
 
 
-import com.essencials.CadastroDeDobradores.Missoes.MissoesRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class DobradorService {
@@ -17,6 +17,12 @@ public class DobradorService {
 
     public List<DobradorModel> listarDobradores(){
         return dobradorRepository.findAll();
+    }
+
+
+    public DobradorModel listarDobradorPorId(long id) {
+         Optional<DobradorModel> dobrador = dobradorRepository.findById(id);
+         return dobrador.orElse(null);
     }
 
 }
