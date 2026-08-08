@@ -36,15 +36,13 @@ public class DobradorController {
         return dobradorService.listarDobradores();
     }
 
-    @PutMapping("/atualizarDobradorPorId")
-    public String atualizarDobradorPorId(){
-        return "alterar dobrador por id";
+    @DeleteMapping("/deletaDobradorPorId/{id}")
+    public void deletaDobradorPorId(@PathVariable long id){
+         dobradorService.deletaDobradorPorId(id);
     }
 
-    @DeleteMapping("/deleteDobradorPorId")
-    public String deletarDobradorPorid(){
-        return "delete por id";
+    @PutMapping("/atualizarDobrador/{id}")
+    public DobradorModel atualizarDobradorPorId(@RequestBody DobradorModel dobrador, @PathVariable Long id){
+        return dobradorService.atualizarDobradorPorId(dobrador,id);
     }
-
-
 }

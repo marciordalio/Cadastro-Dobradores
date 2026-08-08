@@ -29,4 +29,17 @@ public class DobradorService {
         return dobradorRepository.save(dobrador);
     }
 
+    public void deletaDobradorPorId(long id) {
+        dobradorRepository.deleteById(id);
+    }
+
+    public DobradorModel atualizarDobradorPorId(DobradorModel dobradorModel, Long id){
+        if (!dobradorRepository.existsById(id)){
+            return null;
+        }
+
+        dobradorModel.setId(id);
+        return dobradorRepository.save(dobradorModel);
+
+    }
 }
