@@ -22,7 +22,7 @@ public class DobradorController {
 
 
     @PostMapping("/criarDobrador")
-    public DobradorModel criarDobrador(@RequestBody DobradorModel dobrador){
+    public DobradorDTO criarDobrador(@RequestBody DobradorDTO dobrador){
         return dobradorService.criarDobrador(dobrador);
     }
 
@@ -42,7 +42,7 @@ public class DobradorController {
     }
 
     @PutMapping("/atualizarDobrador/{id}")
-    public DobradorModel atualizarDobradorPorId(@RequestBody DobradorModel dobrador, @PathVariable Long id){
+    public DobradorDTO atualizarDobradorPorId(@RequestBody DobradorDTO dobrador, @PathVariable Long id){
         return dobradorService.atualizarDobradorPorId(dobrador,id);
     }
 }

@@ -1,5 +1,8 @@
 package com.essencials.CadastroDeDobradores.Dobradores;
 
+import org.springframework.stereotype.Component;
+
+@Component
 public class DobradorMapper {
 
     public DobradorModel map(DobradorDTO dobradorDTO){

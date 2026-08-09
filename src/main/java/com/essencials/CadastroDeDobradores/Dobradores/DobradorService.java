@@ -10,9 +10,12 @@ import java.util.Optional;
 public class DobradorService {
 
     private DobradorRepository dobradorRepository;
+    private DobradorMapper dobradorMapper;
 
-    public DobradorService(DobradorRepository dobradorRepository) {
+
+    public DobradorService(DobradorRepository dobradorRepository, DobradorMapper dobradorMapper) {
         this.dobradorRepository = dobradorRepository;
+        this.dobradorMapper = dobradorMapper;
     }
 
     public List<DobradorModel> listarDobradores(){
@@ -25,21 +28,29 @@ public class DobradorService {
          return dobrador.orElse(null);
     }
 
-    public DobradorModel criarDobrador(DobradorModel dobrador){
-        return dobradorRepository.save(dobrador);
+    public DobradorDTO criarDobrador(DobradorDTO dobrador){
+
+        DobradorModel dobradorModel = dobradorMapper.map(dobrador);
+        dobradorRepository.save(dobradorModel);
+
+        return dobradorMapper.map(dobradorModel);
     }
 
     public void deletaDobradorPorId(long id) {
         dobradorRepository.deleteById(id);
     }
 
-    public DobradorModel atualizarDobradorPorId(DobradorModel dobradorModel, Long id){
+    public DobradorDTO atualizarDobradorPorId(DobradorDTO dobrador, Long id){
         if (!dobradorRepository.existsById(id)){
             return null;
         }
 
-        dobradorModel.setId(id);
-        return dobradorRepository.save(dobradorModel);
+        dobrador.setId(id);
+
+        DobradorModel dobradorModel = dobradorMapper.map(dobrador);
+        dobradorRepository.save(dobradorModel);
+
+        return dobradorMapper.map(dobradorModel);
 
     }
 }
