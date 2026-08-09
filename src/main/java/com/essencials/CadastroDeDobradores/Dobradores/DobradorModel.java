@@ -31,6 +31,9 @@ public class DobradorModel {
     @Column(name = "img_url")
     private String imgUrl;
 
+    @Column(name = "grau_dominio")
+    private String grauDominio;
+
     //um ninja tem uma unica missão
     @ManyToOne
     @JoinColumn(name = "missao_id")
