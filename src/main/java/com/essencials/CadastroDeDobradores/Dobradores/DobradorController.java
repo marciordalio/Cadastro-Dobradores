@@ -20,19 +20,18 @@ public class DobradorController {
         return "Hello World";
     }
 
-
     @PostMapping("/criarDobrador")
     public DobradorDTO criarDobrador(@RequestBody DobradorDTO dobrador){
         return dobradorService.criarDobrador(dobrador);
     }
 
     @GetMapping("/listar/{id}")
-    public DobradorModel listarDobradorPorId(@PathVariable long id){
+    public DobradorDTO listarDobradorPorId(@PathVariable long id){
         return dobradorService.listarDobradorPorId(id);
     }
 
     @GetMapping("/listar")
-    public List<DobradorModel> listarDobradores(){
+    public List<DobradorDTO> listarDobradores(){
         return dobradorService.listarDobradores();
     }
 

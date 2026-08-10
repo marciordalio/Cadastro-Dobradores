@@ -18,14 +18,14 @@ public class DobradorService {
         this.dobradorMapper = dobradorMapper;
     }
 
-    public List<DobradorModel> listarDobradores(){
-        return dobradorRepository.findAll();
+    public List<DobradorDTO> listarDobradores(){
+        List<DobradorModel> dobradorModel = dobradorRepository.findAll();
+         return dobradorModel.stream().map(dobradorMapper::map).toList();
     }
 
-
-    public DobradorModel listarDobradorPorId(long id) {
+    public DobradorDTO listarDobradorPorId(long id) {
          Optional<DobradorModel> dobrador = dobradorRepository.findById(id);
-         return dobrador.orElse(null);
+          return dobrador.map(dobradorMapper::map).orElse(null);
     }
 
     public DobradorDTO criarDobrador(DobradorDTO dobrador){
@@ -41,16 +41,19 @@ public class DobradorService {
     }
 
     public DobradorDTO atualizarDobradorPorId(DobradorDTO dobrador, Long id){
-        if (!dobradorRepository.existsById(id)){
+
+        Optional<DobradorModel> dobradorExistente = dobradorRepository.findById(id);
+
+        if (dobradorExistente.isEmpty()){
             return null;
         }
 
-        dobrador.setId(id);
+        DobradorModel dobradorAtualizado = dobradorMapper.map(dobrador);
+        dobradorAtualizado.setId(id);
 
-        DobradorModel dobradorModel = dobradorMapper.map(dobrador);
-        dobradorRepository.save(dobradorModel);
+        dobradorRepository.save(dobradorAtualizado);
+        return dobradorMapper.map(dobradorAtualizado);
 
-        return dobradorMapper.map(dobradorModel);
 
     }
 }
