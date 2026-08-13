@@ -1,6 +1,6 @@
 package com.essencials.CadastroDeDobradores.Dobradores;
 
-import com.essencials.CadastroDeDobradores.Missoes.MissoesModel;
+import com.essencials.CadastroDeDobradores.Missoes.MissaoModel;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -15,6 +15,6 @@ public class DobradorDTO {
     private String nome;
     private int idade;
     private String imgUrl;
-    private MissoesModel missao;
+    private MissaoModel missao;
     private String grauDominio;
 }
