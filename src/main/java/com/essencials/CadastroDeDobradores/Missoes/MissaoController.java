@@ -1,33 +1,40 @@
 package com.essencials.CadastroDeDobradores.Missoes;
-
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
-@RequestMapping("/missoes")
+@RequestMapping("/missao")
 public class MissaoController {
 
-    @GetMapping("/listar")
-    public String listarmissoes(){
-        return "missoes";
+    private MissaoService missaoService;
+
+    public MissaoController(MissaoService missaoService) {
+        this.missaoService = missaoService;
     }
 
-    @GetMapping("/listarPorId")
-    public String listarMissoesPorId(){
-        return "missao";
+    @GetMapping("/listar")
+    public List<MissaoDTO> listarmissoes(){
+        return missaoService.listarmissoes();
+    }
+
+    @GetMapping("/listarPorId/{id}")
+    public MissaoDTO listarMissoesPorId(@PathVariable Long id){
+        return missaoService.listarMissoesPorId(id);
     }
 
     @PostMapping("/criarMissao")
-    public String criarMissao(){
-        return "criar missao";
+    public MissaoDTO criarMissao(@RequestBody MissaoDTO missaoDTO){
+        return missaoService.criarMissao(missaoDTO);
     }
 
-    @PutMapping("/alterarMissaoId")
-    public String alterarMissaoPorId(){
-        return "alterando missao por id";
+    @PutMapping("/alterarMissaoId/{id}")
+    public MissaoDTO alterarMissaoPorId(@PathVariable Long id, @RequestBody MissaoDTO missaoDTO){
+        return missaoService.alterarMissaoPorId(missaoDTO, id);
     }
 
-    @DeleteMapping("/deletaMissaoPorId")
-    public String deletaMissaoPorId(){
-        return "deleta missao por id";
+    @DeleteMapping("/deletaMissaoPorId/{id}")
+    public void deletaMissaoPorId(@PathVariable Long id){
+         missaoService.deletaMissaoPorId(id);
     }
 }
