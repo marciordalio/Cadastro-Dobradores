@@ -1,7 +1,7 @@
 package com.essencials.CadastroDeDobradores.Dobradores;
 
 
-import com.essencials.CadastroDeDobradores.Missoes.MissoesModel;
+import com.essencials.CadastroDeDobradores.Missoes.MissaoModel;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -37,7 +37,7 @@ public class DobradorModel {
     //um ninja tem uma unica missão
     @ManyToOne
     @JoinColumn(name = "missao_id")
-    private MissoesModel missao;
+    private MissaoModel missao;
 
 }
 
