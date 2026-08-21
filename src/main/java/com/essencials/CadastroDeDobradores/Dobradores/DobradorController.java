@@ -1,5 +1,7 @@
 package com.essencials.CadastroDeDobradores.Dobradores;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -21,13 +23,16 @@ public class DobradorController {
     }
 
     @PostMapping("/criarDobrador")
-    public DobradorDTO criarDobrador(@RequestBody DobradorDTO dobrador){
-        return dobradorService.criarDobrador(dobrador);
+    public ResponseEntity<String> criarDobrador(@RequestBody DobradorDTO dobrador){
+        DobradorDTO novoDobrador = dobradorService.criarDobrador(dobrador);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(String.format("Dobrador %s, com id: %d foi criado com sucesso", novoDobrador.getNome(), novoDobrador.getId()));
     }
 
     @GetMapping("/listar/{id}")
-    public DobradorDTO listarDobradorPorId(@PathVariable long id){
-        return dobradorService.listarDobradorPorId(id);
+    public ResponseEntity<DobradorDTO> listarDobradorPorId(@PathVariable Long id){
+        DobradorDTO dobradorDTO = dobradorService.listarDobradorPorId(id);
+        return ResponseEntity.ok(dobradorDTO);
     }
 
     @GetMapping("/listar")
@@ -36,12 +41,19 @@ public class DobradorController {
     }
 
     @DeleteMapping("/deletaDobradorPorId/{id}")
-    public void deletaDobradorPorId(@PathVariable long id){
-         dobradorService.deletaDobradorPorId(id);
+    public ResponseEntity<String> deletaDobradorPorId(@PathVariable Long id){
+
+        dobradorService.deletaDobradorPorId(id);
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(String.format("O dobrador com id: %d foi deletado com sucesso", id));
     }
 
     @PutMapping("/atualizarDobrador/{id}")
-    public DobradorDTO atualizarDobradorPorId(@RequestBody DobradorDTO dobrador, @PathVariable Long id){
-        return dobradorService.atualizarDobradorPorId(dobrador,id);
+    public ResponseEntity<String> atualizarDobradorPorId(@RequestBody DobradorDTO dobrador, @PathVariable Long id){
+        DobradorDTO dobradorAtualizado = dobradorService.atualizarDobradorPorId(dobrador,id);
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(String.format("O dobrador %s foi atualizado com sucesso!", dobradorAtualizado.getNome()));
     }
 }
