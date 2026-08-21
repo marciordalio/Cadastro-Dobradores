@@ -1,9 +1,10 @@
 package com.essencials.CadastroDeDobradores.Missoes;
+
 import com.essencials.CadastroDeDobradores.Dobradores.DobradorRepository;
+import com.essencials.CadastroDeDobradores.Exceptions.MissaoNaoEncontrada;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class MissaoService {
@@ -37,11 +38,7 @@ public class MissaoService {
 
     public MissaoDTO alterarMissaoPorId(MissaoDTO missao, Long id){
 
-        Optional<MissaoModel> missaoExistente = missaoRepository.findById(id);
-
-        if (missaoExistente == null){
-            return null;
-        }
+       missaoRepository.findById(id).orElseThrow(()-> new MissaoNaoEncontrada(id));
 
         MissaoModel missaoModel = missaoMapper.map(missao);
         missaoModel.setId(id);
