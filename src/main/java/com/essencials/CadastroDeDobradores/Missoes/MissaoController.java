@@ -3,11 +3,12 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+//TODO ajustar para encaixar RESPONSE ENTITY
 @RestController
 @RequestMapping("/missao")
 public class MissaoController {
 
-    private MissaoService missaoService;
+    private final MissaoService missaoService;
 
     public MissaoController(MissaoService missaoService) {
         this.missaoService = missaoService;

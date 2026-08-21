@@ -13,10 +13,10 @@ import java.util.Optional;
 @Service
 public class DobradorService {
 
-    private DobradorRepository dobradorRepository;
-    private DobradorMapper dobradorMapper;
-    private MissaoService missaoService;
-    private MissaoMapper missaoMapper;
+    private final DobradorRepository dobradorRepository;
+    private final DobradorMapper dobradorMapper;
+    private final MissaoService missaoService;
+    private final MissaoMapper missaoMapper;
 
     public DobradorService(DobradorRepository dobradorRepository, DobradorMapper dobradorMapper, MissaoService missaoService, MissaoMapper missaoMapper) {
         this.dobradorRepository = dobradorRepository;

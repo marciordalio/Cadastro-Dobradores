@@ -17,6 +17,7 @@ public class DobradorController {
         this.dobradorService = dobradorService;
     }
 
+    //TODO ajustar
     @GetMapping("/boasVindas")
     public String boasVindas(){
         return "Hello World";
@@ -35,6 +36,8 @@ public class DobradorController {
         return ResponseEntity.ok(dobradorDTO);
     }
 
+
+    //TODO ajustar
     @GetMapping("/listar")
     public List<DobradorDTO> listarDobradores(){
         return dobradorService.listarDobradores();
