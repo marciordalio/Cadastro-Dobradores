@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atualizar Dobrador</title>
+        <link rel="stylesheet" th:href="@{/css/cadastro-dobrador.css}">
+</head>
+<body>
+<h1>Atualizar Dobrador</h1>
+<form th:action="@{/dobrador/ui/atualizar/{id}(id=${dobrador.id})}" method="post">
+    <label> Nome: </label>
+    <input type="text" name="nome" th:value="${dobrador.nome}">
+
+    <label> Idade </label>
+    <input type="number" name="idade" th:value="${dobrador.idade}">
+
+    <label> Email </label>
+    <input type="email" name="email" th:value="${dobrador.email}">
+
+    <label> Url Imagem </label>
+    <input type="text" name="imgUrl" th:value="${dobrador.imgUrl}">
+
+    <label> Grau de dominio </label>
+    <select name="grauDominio">
+        <option value="">Selecione..</option>
+        <option value="INICIANTE" th:selected="${dobrador.grauDominio == 'INICIANTE'}">INICIANTE</option>
+        <option value="INTERMEDIARIO" th:selected="${dobrador.grauDominio == 'INTERMEDIARIO'}">INTERMEDIARIO</option>
+    </select>
+
+    <button type="submit">Salvar</button>
+</form>
+<div>
+    <a th:href="@{/dobrador/ui/listar}">Voltar para a pagina inicial</a>
+</div>
+</body>
+</html>

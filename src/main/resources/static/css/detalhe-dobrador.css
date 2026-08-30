@@ -1,0 +1,152 @@
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f7f8fa;
+    margin: 0;
+    padding: 30px;
+    color: #444;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    color: #1a2b3c;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+h3 {
+    color: #21618C;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin-top: 24px;
+    margin-bottom: 10px;
+}
+
+a {
+    color: #2E86C1;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Card principal com os dados do ninja */
+body > div {
+    background-color: white;
+    width: 100%;
+    max-width: 480px;
+    padding: 28px 32px;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Imagem do ninja */
+body > div > div:first-child {
+    margin-bottom: 16px;
+}
+
+body > div > div:first-child img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    background-color: #eef0f2;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+/* Linhas de informação (ID, Nome, Idade, Email, Grau de domínio) */
+div[th\:each="dobrador : ${dobrador}"] > div:not(:first-child):not(:last-child):not(:nth-last-child(2)) {
+    width: 100%;
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 14px;
+}
+
+div[th\:each="dobrador : ${dobrador}"] > div span {
+    font-weight: 600;
+    color: #1a2b3c;
+    margin-left: 6px;
+}
+
+/* Tabela de missões */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    margin-top: 4px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+th {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    color: white;
+    background-color: #21618C;
+    padding: 10px 16px;
+    text-align: left;
+}
+
+th:nth-child(2) {
+    background-color: #154360;
+}
+
+td {
+    padding: 10px 16px;
+    text-align: left;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 13px;
+}
+
+tbody tr:hover {
+    background-color: #fafbfc;
+}
+
+/* Links de ação (deletar / voltar) */
+body > div > div:last-child,
+body > div > div:nth-last-child(2) {
+    margin-top: 20px;
+}
+
+body > div > div:last-child a,
+body > div > div:nth-last-child(2) a {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* Botão deletar - vermelho */
+div > a[href*="delete"] {
+    color: #E74C3C;
+    background-color: #fdecea;
+}
+
+div > a[href*="delete"]:hover {
+    background-color: #fadbd8;
+    text-decoration: none;
+}
+
+/* Botão voltar - azul escuro */
+div > a[href*="listar"] {
+    background-color: #154360;
+    color: white;
+}
+
+div > a[href*="listar"]:hover {
+    background-color: #0d2b3e;
+    text-decoration: none;
+}
