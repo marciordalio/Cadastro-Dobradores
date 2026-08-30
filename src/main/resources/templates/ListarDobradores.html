@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Home </title>
+    <link rel="stylesheet" th:href="@{/css/listar-dobrador.css}">
+</head>
+<body>
+    <H1> Dobradores</H1>
+    <a th:href="@{/dobrador/ui/cadastrar}"> Adicionar Dobradores </a>
+
+<div>
+    <table>
+        <thead>
+            <tr>
+            <th>Image</th>
+            <th>Id</th>
+            <th>Nome</th>
+            <th>Idade</th>
+            <th>Email</th>
+            <th>Grau de dominio</th>
+            <th>Missão</th>
+            <th>Detalhar</th>
+            <th>Alterar</th>
+            <th>Deletar</th>
+            </tr>
+        </thead>
+        <tbody>
+        <tr th:each = "dobrador: ${dobradores}">
+            <td> <img th:src="${dobrador.imgUrl}">
+            </td><!--Coluna da tabela-->
+            <td th:text="${dobrador.id}"></td>
+            <td th:text="${dobrador.nome}"></td>
+            <td th:text="${dobrador.idade}"></td>
+            <td th:text="${dobrador.email}"></td>
+            <td th:text="${dobrador.grauDominio}"></td>
+            <td th:text="${dobrador.missao}"></td>
+             <td> <a th:href="@{/dobrador/ui/listar/{id}(id=${dobrador.id})}"> ver Detalhes</a> </td>
+            <td> <a th:href="@{/dobrador/ui/atualizar/{id}(id=${dobrador.id})}">
+                Editar
+            </a>
+            <td><a th:href="@{/dobrador/ui/delete/{id}(id=${dobrador.id})}"> deletar</a> </td>
+        </tr> <!-- linha da tabela-->
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

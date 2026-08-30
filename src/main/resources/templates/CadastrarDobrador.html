@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAdastro do Ninja</title>
+    <link rel="stylesheet" th:href="@{/css/cadastro-dobrador.css}">
+</head>
+<body>
+<h1>Cadastrar Dobrador</h1>
+
+<form th:action="@{/dobrador/ui/cadastrar}" method="post">
+    <label> Nome: </label>
+    <input type="text" name="nome">
+
+    <label> Idade </label>
+    <input type="number" name="idade">
+
+
+    <label> Email </label>
+    <input type="email" name="email">
+
+    <label> Url Imagem </label>
+    <input type="text" name="imgUrl">
+
+
+    <Label> Grau de dominio </Label>
+    <select name="grauDominio">
+        <option value="">Selcione.. </option>
+        <option value="INICIANTE">INICIANTE</option>
+        <option value="INTERMEDIARIO">INTERMEDIARIO</option>
+    </select>
+
+
+    <button type="submit"> Salvar </button>
+
+</form>
+
+    <div>
+        <a th:href="@{/dobrador/ui/listar}">Voltar para a pagina inicial</a>
+    </div>
+
+</body>
+</html>
