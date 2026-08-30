@@ -17,12 +17,6 @@ public class DobradorController {
         this.dobradorService = dobradorService;
     }
 
-    //TODO ajustar
-    @GetMapping("/boasVindas")
-    public String boasVindas(){
-        return "Hello World";
-    }
-
     @PostMapping("/criarDobrador")
     public ResponseEntity<String> criarDobrador(@RequestBody DobradorDTO dobrador){
         DobradorDTO novoDobrador = dobradorService.criarDobrador(dobrador);
