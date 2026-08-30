@@ -1,0 +1,127 @@
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f7f8fa;
+    margin: 0;
+    padding: 30px;
+    color: #444;
+}
+
+h1 {
+    color: #1a2b3c;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+a {
+    color: #2E86C1;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Link "Adicionar Dobradores" - azul mais escuro pra se destacar do resto */
+body > a {
+    display: inline-block;
+    background-color: #154360;
+    color: white;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+body > a:hover {
+    background-color: #0d2b3e;
+    text-decoration: none;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    margin-top: 10px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+thead {
+    border-bottom: 2px solid #eee;
+}
+
+th {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    color: white;
+}
+
+/* Todas as colunas em tons de azul, variando a intensidade */
+th:nth-child(1) { background-color: #85C1E9; } /* Image */
+th:nth-child(2) { background-color: #5DADE2; } /* Id */
+th:nth-child(3) { background-color: #3498DB; } /* Nome */
+th:nth-child(4) { background-color: #2E86C1; } /* Idade */
+th:nth-child(5) { background-color: #2874A6; } /* Email */
+th:nth-child(6) { background-color: #21618C; } /* Grau de dominio */
+th:nth-child(7) { background-color: #1B4F72; } /* Missão */
+th:nth-child(8) { background-color: #154360; } /* Detalhar */
+th:nth-child(9) { background-color: #154360; } /* Deletar */
+
+th, td {
+    padding: 10px 16px;
+    text-align: left;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 13px;
+}
+
+tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+tbody tr:hover {
+    background-color: #fafbfc;
+}
+
+/* Avatar circular discreto */
+img {
+    width: 36px;
+    height: 36px;
+    object-fit: cover;
+    border-radius: 50%;
+    background-color: #eef0f2;
+}
+
+/* Ações (ver detalhes / deletar) redondas tipo pill */
+td a {
+    margin-right: 10px;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 14px;
+    border-radius: 20px;
+    white-space: nowrap;
+    display: inline-block;
+}
+
+td a[href*="listar"] {
+    color: #2E86C1;
+    background-color: #eaf3fb;
+}
+
+td a[href*="listar"]:hover {
+    background-color: #d8ebf9;
+    text-decoration: none;
+}
+
+td a[href*="delete"] {
+    color: #E74C3C;
+    background-color: #fdecea;
+}
+
+td a[href*="delete"]:hover {
+    background-color: #fadbd8;
+    text-decoration: none;
+}

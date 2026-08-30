@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes do Ninja</title>
+    <link rel="stylesheet" th:href="@{/css/detalhe-dobrador.css}">
+</head>
+<body>
+<h1>Detalhes do Ninja</h1>
+
+<div th:each="dobrador : ${dobrador}">
+    <div><img th:src="${dobrador.imgUrl}" style="max-width: 150px;"></div>
+    <div>ID: <span th:text="${dobrador.id}"></span></div>
+    <div>Nome: <span th:text="${dobrador.nome}"></span></div>
+    <div>Idade: <span th:text="${dobrador.idade}"></span></div>
+    <div>Email: <span th:text="${dobrador.email}"></span></div>
+    <div>Grau de domínio: <span th:text="${dobrador.grauDominio}"></span></div>
+
+    <h3>Missão</h3>
+    <table>
+        <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Dificuldade</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="missao : ${dobrador.missao}">
+            <td th:text="${missao.nome}"></td>
+            <td th:text="${missao.dificuldade}"></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div>
+        <a th:href="@{/dobrador/ui/delete/{id}(id=${dobrador.id})}">deletar</a>
+    </div>
+    <div>
+        <a th:href="@{/dobrador/ui/listar}">Voltar para a pagina inicial</a>
+    </div>
+</div>
+
+</body>
+</html>
